@@ -165,67 +165,6 @@ function showPage(page) {
     renderTraining();
   }
 
-  if (page === "progress") {
-    app.innerHTML = `
-      <h1>Your Progress</h1>
-    
-    const history = JSON.parse(
-      localStorage.getItem("forge-workout-history") || "[]"
-    );
-
-    const totalExercises = history.reduce(
-      (total, session) => total + session.exercises.length,
-      0
-    );
-
-    app.innerHTML = `
-      <h1>Your Progress</h1>
-
-      <div class="card">
-        <h2 class="accent">Your journey</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div>
-            <h1>${history.length}</h1>
-            <p class="muted">Workouts completed</p>
-          </div>
-          <div>
-            <h1>${totalExercises}</h1>
-            <p class="muted">Exercises performed</p>
-          </div>
-        </div>
-      </div>
-
-      <h2>Workout history</h2>
-
-      ${
-        history.length
-          ? history.map(session => `
-            <div class="card">
-              <h3>${safe(session.dayName)}</h3>
-              <p class="muted">
-                ${new Date(session.date).toLocaleDateString()}
-              </p>
-
-              ${session.exercises.map(exercise => `
-                <div style="border-top:1px solid #273034;padding-top:10px;">
-                  <strong>${safe(exercise.name)}</strong>
-                  ${exercise.sets.map((set, i) => `
-                    <p class="muted">
-                      Set ${i + 1}: ${safe(String(set.weight))}
-                      ${safe(profile.unit || "kg")} ×
-                      ${safe(String(set.reps))} reps
-                      ${set.completed ? " ✓" : ""}
-                    </p>
-                  `).join("")}
-                </div>
-              `).join("")}
-            </div>
-          `).join("")
-          : `<p class="muted">No workouts completed yet. Your sessions will appear here.</p>`
-      }
-    `;
-
-  }
 if (page === "progress") {
     app.innerHTML = `
       <h1>Your Progress</h1>
