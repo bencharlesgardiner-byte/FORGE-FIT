@@ -295,14 +295,7 @@ function renderTraining() {
     <button id="startWorkout" style="${buttonStyle()}">
   START WORKOUT
 </button>
-document.querySelector("#startWorkout").onclick = () => {
-  if (!day.exercises.length) {
-    alert("Add some exercises before starting your workout.");
-    return;
-  }
 
-  renderLiveWorkout(day.id);
-};
     <div class="card">
       <h2 class="accent">Add an exercise</h2>
 
@@ -380,7 +373,7 @@ document.querySelector("#startWorkout").onclick = () => {
     selectedDayId = null;
     renderTraining();
   };
-document.querySelector("#startWorkout").onclick = () => {
+  document.querySelector("#startWorkout").onclick = () => {
   if (!day.exercises.length) {
     alert("Add some exercises before starting your workout.");
     return;
