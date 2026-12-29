@@ -165,10 +165,8 @@ function showPage(page) {
     renderTraining();
   }
 
-if (page === "progress") {
-    app.innerHTML = `
-      <h1>Your Progress</h1>
-    
+
+  if (page === "progress") {
     const history = JSON.parse(
       localStorage.getItem("forge-workout-history") || "[]"
     );
@@ -178,9 +176,44 @@ if (page === "progress") {
       0
     );
 
+    let historyHtml = "";
+
+    history.forEach(session => {
+      historyHtml +=
+        '<div class="card">' +
+        '<h3>' + safe(session.dayName) + '</h3>' +
+        '<p class="muted">' +
+        new Date(session.date).toLocaleDateString() +
+        '</p>';
+
+      session.exercises.forEach(exercise => {
+        historyHtml +=
+          '<div style="border-top:1px solid #273034;padding-top:10px;">' +
+          '<strong>' + safe(exercise.name) + '</strong>';
+
+        exercise.sets.forEach((set, i) => {
+          historyHtml +=
+            '<p class="muted">Set ' + (i + 1) + ': ' +
+            safe(String(set.weight)) + ' ' +
+            safe(profile.unit || "kg") + ' × ' +
+            safe(String(set.reps)) + ' reps ' +
+            (set.completed ? '✓' : '') +
+            '</p>';
+        });
+
+        historyHtml += '</div>';
+      });
+
+      historyHtml += '</div>';
+    });
+
+    if (!history.length) {
+      historyHtml =
+        '<p class="muted">No workouts completed yet.</p>';
+    }
+
     app.innerHTML = `
       <h1>Your Progress</h1>
-
       <div class="card">
         <h2 class="accent">Your journey</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -194,38 +227,11 @@ if (page === "progress") {
           </div>
         </div>
       </div>
-
       <h2>Workout history</h2>
-
-      ${
-        history.length
-          ? history.map(session => `
-            <div class="card">
-              <h3>${safe(session.dayName)}</h3>
-              <p class="muted">
-                ${new Date(session.date).toLocaleDateString()}
-              </p>
-
-              ${session.exercises.map(exercise => `
-                <div style="border-top:1px solid #273034;padding-top:10px;">
-                  <strong>${safe(exercise.name)}</strong>
-                  ${exercise.sets.map((set, i) => `
-                    <p class="muted">
-                      Set ${i + 1}: ${safe(String(set.weight))}
-                      ${safe(profile.unit || "kg")} ×
-                      ${safe(String(set.reps))} reps
-                      ${set.completed ? " ✓" : ""}
-                    </p>
-                  `).join("")}
-                </div>
-              `).join("")}
-            </div>
-          `).join("")
-          : `<p class="muted">No workouts completed yet. Your sessions will appear here.</p>`
-      }
+      ${historyHtml}
     `;
-
   }
+
   if (page === "profile") {
     app.innerHTML = `
       <h1>Your Profile</h1>
