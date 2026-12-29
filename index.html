@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="FORGE FIT - Improving You.">
+  <title>FORGE FIT</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #090b0d;
+      color: #f4f7f7;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 24px 18px;
+      border-bottom: 1px solid #273034;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #24c8bd;
+    }
+
+    .tagline {
+      color: #9ba8aa;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px 15px 100px;
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+
+    .card {
+      background: #121619;
+      border: 1px solid #273034;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 15px 0;
+    }
+
+    .accent {
+      color: #24c8bd;
+    }
+
+    .muted {
+      color: #9ba8aa;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      background: #121619;
+      border-top: 1px solid #273034;
+      padding: 15px 5px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #9ba8aa;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      color: #24c8bd;
+    }
+
+    nav span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .welcome {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">FORGE <span>FIT</span></div>
+    <div class="tagline">
+      IMPROVING YOU. · BUILT THROUGH CONSISTENCY.
+    </div>
+  </header>
+
+  <main>
+    <h1>Welcome to FORGE FIT</h1>
+
+    <div class="card">
+      <h2 class="accent">Your fitness journey starts here.</h2>
+      <p class="welcome muted">
+        Build strength. Track progress. Stay consistent.
+        Become a better version of yourself.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Training</h2>
+      <p class="muted">Your workouts and training plans will live here.</p>
+    </div>
+
+    <div class="card">
+      <h2>Progress</h2>
+      <p class="muted">Your personal records and improvements will appear here.</p>
+    </div>
+
+    <div class="card">
+      <h2>FORGE Coach</h2>
+      <p class="muted">Your personal fitness coach is coming.</p>
+    </div>
+  </main>
+
+  <nav>
+    <button class="active"><span>⌂</span>Home</button>
+    <button><span>▤</span>Exercises</button>
+    <button><span>◈</span>Training</button>
+    <button><span>↗</span>Progress</button>
+    <button><span>◎</span>Profile</button>
+  </nav>
+
+</body>
+</html>
