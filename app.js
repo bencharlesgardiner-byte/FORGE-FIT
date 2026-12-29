@@ -292,7 +292,14 @@ function renderTraining() {
     </button>
 
     <h1>${safe(day.name)}</h1>
+document.querySelector("#startWorkout").onclick = () => {
+  if (!day.exercises.length) {
+    alert("Add some exercises before starting your workout.");
+    return;
+  }
 
+  renderLiveWorkout(day.id);
+};
     <div class="card">
       <h2 class="accent">Add an exercise</h2>
 
@@ -370,7 +377,14 @@ function renderTraining() {
     selectedDayId = null;
     renderTraining();
   };
+document.querySelector("#startWorkout").onclick = () => {
+  if (!day.exercises.length) {
+    alert("Add some exercises before starting your workout.");
+    return;
+  }
 
+  renderLiveWorkout(day.id);
+};
   document.querySelector("#addExercise").onclick = () => {
     const name = document.querySelector("#newExercise").value;
     const sets = Number(document.querySelector("#newSets").value);
@@ -441,6 +455,152 @@ navButtons.forEach((button, index) => {
     showPage(pages[index]);
   };
 });
+function renderLiveWorkout(dayId) {
+  const day = days.find(d => d.id === dayId);
+  if (!day) return;
 
+  let history = JSON.parse(
+    localStorage.getItem("forge-workout-history") || "[]"
+  );
+
+  const previous = history.find(session => session.dayId === dayId);
+
+  let restSeconds = 90;
+  let timerInterval = null;
+
+  const workout = day.exercises.map(exercise => {
+    const old = previous?.exercises.find(e => e.name === exercise.name);
+
+    return {
+      name: exercise.name,
+      sets: Array.from({ length: Number(exercise.sets) }, (_, i) => ({
+        weight: old?.sets[i]?.weight ?? exercise.weight,
+        reps: old?.sets[i]?.reps ?? exercise.reps,
+        completed: false
+      }))
+    };
+  });
+
+  function draw() {
+    app.innerHTML = `
+      <button id="cancelWorkout"
+        style="background:none;color:#24c8bd;border:0;padding:8px 0;">
+        ← Back to programme
+      </button>
+
+      <h1>Live Workout</h1>
+      <p class="muted">${safe(day.name)}</p>
+
+      <div class="card">
+        <h2 class="accent">Rest timer</h2>
+        <input id="restLength" type="number" min="1"
+          value="90" style="${inputStyle()}">
+        <h1 id="timerDisplay">01:30</h1>
+        <button id="startRest" style="${buttonStyle()}">
+          Start rest
+        </button>
+      </div>
+
+      ${workout.map((exercise, i) => `
+        <div class="card">
+          <h3>${safe(exercise.name)}</h3>
+          ${exercise.sets.map((set, j) => `
+            <div style="border-top:1px solid #273034;padding-top:10px;margin-top:10px;">
+              <strong>Set ${j + 1}</strong>
+              <p class="muted">
+                Previous: ${previous?.exercises.find(e => e.name === exercise.name)?.sets[j]
+                  ? previous.exercises.find(e => e.name === exercise.name).sets[j].weight + " " + (profile.unit || "kg") + " × " + previous.exercises.find(e => e.name === exercise.name).sets[j].reps + " reps"
+                  : "No previous result"}
+              </p>
+              <label>Weight (${profile.unit || "kg"})</label>
+              <input data-ex="${i}" data-set="${j}" data-field="weight"
+                type="number" min="0" step="0.5"
+                value="${safe(set.weight)}" style="${inputStyle()}">
+              <label>Reps</label>
+              <input data-ex="${i}" data-set="${j}" data-field="reps"
+                type="number" min="1"
+                value="${safe(set.reps)}" style="${inputStyle()}">
+              <label>
+                <input type="checkbox" data-ex="${i}" data-set="${j}"
+                  data-field="completed">
+                Set completed
+              </label>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+
+      <button id="finishWorkout" style="${buttonStyle()}">
+        Finish and save workout
+      </button>
+    `;
+
+    document.querySelector("#cancelWorkout").onclick = () => {
+      clearInterval(timerInterval);
+      renderTraining();
+    };
+
+    document.querySelectorAll("[data-ex]").forEach(input => {
+      input.onchange = () => {
+        const i = Number(input.dataset.ex);
+        const j = Number(input.dataset.set);
+        const field = input.dataset.field;
+
+        workout[i].sets[j][field] =
+          field === "completed" ? input.checked : Number(input.value);
+      };
+    });
+
+    document.querySelector("#startRest").onclick = () => {
+      clearInterval(timerInterval);
+      restSeconds = Math.max(1, Number(
+        document.querySelector("#restLength").value
+      ) || 90);
+
+      const display = document.querySelector("#timerDisplay");
+      let remaining = restSeconds;
+
+      function updateTimer() {
+        display.textContent =
+          String(Math.floor(remaining / 60)).padStart(2, "0") +
+          ":" +
+          String(remaining % 60).padStart(2, "0");
+      }
+
+      updateTimer();
+
+      timerInterval = setInterval(() => {
+        remaining--;
+        updateTimer();
+
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          display.textContent = "Rest complete!";
+        }
+      }, 1000);
+    };
+
+    document.querySelector("#finishWorkout").onclick = () => {
+      clearInterval(timerInterval);
+
+      history.unshift({
+        dayId,
+        dayName: day.name,
+        date: new Date().toISOString(),
+        exercises: workout
+      });
+
+      localStorage.setItem(
+        "forge-workout-history",
+        JSON.stringify(history)
+      );
+
+      alert("Workout saved! Great work.");
+      renderTraining();
+    };
+  }
+
+  draw();
+}
 saveDays();
 showPage("home");
