@@ -292,6 +292,9 @@ function renderTraining() {
     </button>
 
     <h1>${safe(day.name)}</h1>
+    <button id="startWorkout" style="${buttonStyle()}">
+  START WORKOUT
+</button>
 document.querySelector("#startWorkout").onclick = () => {
   if (!day.exercises.length) {
     alert("Add some exercises before starting your workout.");
