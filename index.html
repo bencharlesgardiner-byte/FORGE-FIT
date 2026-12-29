@@ -7,7 +7,80 @@
   <meta name="theme-color" content="#090b0d">
   <meta name="description" content="FORGE FIT - Improving You.">
   <title>FORGE FIT</title>
+/* FORGE FIT visual refresh */
+body {
+  background: #080a0c;
+  letter-spacing: 0.2px;
+}
 
+header {
+  padding: 28px 20px;
+  background: #0d1113;
+  border-bottom: 1px solid #20292c;
+}
+
+.logo {
+  font-size: 29px;
+  letter-spacing: 3px;
+}
+
+main {
+  max-width: 680px;
+  padding: 24px 18px 110px;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.card {
+  background: linear-gradient(145deg, #151b1e, #101416);
+  border: 1px solid #263236;
+  border-radius: 18px;
+  padding: 21px;
+  margin: 18px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.accent {
+  color: #24c8bd;
+}
+
+.muted {
+  color: #a4b0b2;
+  line-height: 1.6;
+}
+
+nav {
+  background: rgba(13,17,19,0.97);
+  border-top: 1px solid #263236;
+  padding: 12px 4px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  backdrop-filter: blur(12px);
+}
+
+nav button {
+  min-width: 55px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 3px;
+  transition: color 0.2s ease;
+}
+
+nav button.active {
+  color: #24c8bd;
+}
+
+nav span {
+  font-size: 22px;
+}
   <style>
     * {
       box-sizing: border-box;
