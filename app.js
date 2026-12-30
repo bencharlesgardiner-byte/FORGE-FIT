@@ -113,21 +113,81 @@ function showPage(page) {
     );
   });
 
-  if (page === "home") {
+    if (page === "home") {
+    const history = JSON.parse(
+      localStorage.getItem("forge-workout-history") || "[]"
+    );
+
+    const totalExercises = history.reduce(
+      (total, session) => total + session.exercises.length,
+      0
+    );
+
     app.innerHTML = `
-      <h1>Welcome to FORGE FIT</h1>
-      <div class="card">
-        <h2 class="accent">IMPROVING YOU.</h2>
-        <p class="muted">Built through consistency.</p>
+      <div class="card" style="
+        position:relative;
+        overflow:hidden;
+        min-height:270px;
+        background:linear-gradient(135deg,#172124,#0d1113);
+        border-color:#28504e;
+      ">
+        <div style="position:relative;z-index:2;max-width:70%;">
+          <p class="accent" style="letter-spacing:3px;font-size:11px;">
+            WELCOME TO FORGE FIT
+          </p>
+          <h1 style="font-size:30px;line-height:1.2;">
+            IMPROVING YOU.
+          </h1>
+          <p class="muted">Built through consistency.</p>
+          <p style="color:#fff;font-weight:bold;margin-top:25px;">
+            YOUR TRAINING STARTS HERE.
+          </p>
+        </div>
+
+        <svg viewBox="0 0 300 390"
+          style="position:absolute;right:-35px;bottom:-45px;
+          width:65%;height:100%;opacity:.27;">
+          <g fill="#aeb8ba" stroke="#24c8bd"
+            stroke-opacity=".35" stroke-width="2">
+            <path d="M118 105 Q65 45 38 85 Q5 120 30 180
+            Q48 207 73 175 L105 135 L125 160
+            L175 160 L195 135 L227 175 Q252 207 270 180
+            Q295 120 262 85 Q235 45 182 105
+            L165 135 L135 135Z"/>
+            <path d="M125 110 Q105 75 125 45
+            Q150 15 175 45 Q195 75 175 110
+            L165 145 L135 145Z"/>
+            <path d="M120 145 Q100 160 105 220
+            L90 300 L110 380 L190 380 L210 300
+            L195 220 Q200 160 180 145
+            Q150 175 120 145Z"/>
+          </g>
+          <path d="M150 165 L150 360 M120 225 Q150 250 180 225"
+            fill="none" stroke="#182124" stroke-width="7"/>
+        </svg>
       </div>
+
+      <h2 class="accent">YOUR JOURNEY</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="card" style="margin:0;">
+          <h1 class="accent">${history.length}</h1>
+          <p class="muted">Workouts completed</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <h1 class="accent">${totalExercises}</h1>
+          <p class="muted">Exercises performed</p>
+        </div>
+      </div>
+
       <div class="card">
-        <h2>Your training starts here.</h2>
+        <h2>Your next step</h2>
         <p class="muted">
-          Build your programme and track every workout.
+          Build your programme, put in the work and track your progress.
         </p>
       </div>
     `;
-  }
+    }
 
   if (page === "exercises") {
     app.innerHTML = `
