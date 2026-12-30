@@ -124,7 +124,21 @@ function showPage(page) {
     );
 
     app.innerHTML = `
-      <div class="card" style="
+     <img src="PXL_20260912_142619642~3.jpg"
+  alt="FORGE FIT character"
+  style="
+    position:fixed;
+    right:-20px;
+    bottom:65px;
+    width:65%;
+    max-height:65vh;
+    object-fit:contain;
+    object-position:bottom right;
+    opacity:.22;
+    z-index:0;
+    pointer-events:none;
+  "> 
+  <div class="card" style="
         position:relative;
         overflow:hidden;
         min-height:270px;
@@ -143,20 +157,7 @@ function showPage(page) {
             YOUR TRAINING STARTS HERE.
           </p>
         </div>
-<img src="PXL_20260912_142619642~3.jpg"
-  alt="FORGE FIT character"
-  style="
-    position:absolute;
-    right:-15px;
-    bottom:-25px;
-    width:52%;
-    height:115%;
-    object-fit:contain;
-    object-position:bottom right;
-    opacity:.85;
-    z-index:1;
-    pointer-events:none;
-  ">
+
         
       </div>
 
