@@ -176,7 +176,7 @@ function showPage(page) {
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" onclick="document.querySelector('[data-page=training]').click()" style="cursor:pointer;">
         <h2 class="accent">READY TO GET TO WORK?</h2>
         <p class="muted">
           Build your programme, put in the work and track your progress.
