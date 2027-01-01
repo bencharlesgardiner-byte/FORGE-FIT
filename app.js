@@ -165,7 +165,7 @@ function showPage(page) {
   YOUR JOURNEY SO FAR
 </h2>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;">
         <div class="card" style="margin:0;">
           <h1 class="accent">${history.length}</h1>
           <p class="muted">Workouts completed</p>
