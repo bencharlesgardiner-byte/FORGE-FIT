@@ -124,7 +124,7 @@ function showPage(page) {
     );
 
     app.innerHTML = `
-     <img src="PXL_20260912_142619642~3.jpg"
+     <img src="file_0000000091009243b27d7aca8cabe7cb.png"
   alt="FORGE FIT character"
   style="
     position:fixed;
