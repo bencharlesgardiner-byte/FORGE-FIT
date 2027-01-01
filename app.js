@@ -177,7 +177,7 @@ function showPage(page) {
       </div>
 
       <div class="card">
-        <h2>Your next step</h2>
+        <h2 class="accent">READY TO GET TO WORK?</h2>
         <p class="muted">
           Build your programme, put in the work and track your progress.
         </p>
