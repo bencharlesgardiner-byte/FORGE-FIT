@@ -170,7 +170,7 @@ function showPage(page) {
           <h1 class="accent" style="font-size:36px;margin:8px 0;">${history.length}</h1>
           <p class="muted">Workouts completed</p>
         </div>
-        <div class="card" style="margin:0;">
+        <div class="card" onclick="document.querySelector('[data-page=progress]').click()" style="margin:0;cursor:pointer;">
           <h1 class="accent" style="font-size:36px;margin:8px 0;">${totalExercises}</h1>
           <p class="muted">Exercises performed</p>
         </div>
