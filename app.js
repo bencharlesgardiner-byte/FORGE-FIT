@@ -167,11 +167,11 @@ function showPage(page) {
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;">
         <div class="card" style="margin:0;">
-          <h1 class="accent">${history.length}</h1>
+          <h1 class="accent" style="font-size:36px;margin:8px 0;">${history.length}</h1>
           <p class="muted">Workouts completed</p>
         </div>
         <div class="card" style="margin:0;">
-          <h1 class="accent">${totalExercises}</h1>
+          <h1 class="accent" style="font-size:36px;margin:8px 0;">${totalExercises}</h1>
           <p class="muted">Exercises performed</p>
         </div>
       </div>
