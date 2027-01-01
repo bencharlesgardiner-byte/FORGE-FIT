@@ -161,7 +161,9 @@ function showPage(page) {
         
       </div>
 
-      <h2 class="accent">YOUR JOURNEY</h2>
+      <h2 class="accent" style="letter-spacing:2px;font-size:13px;margin:28px 0 14px;">
+  YOUR JOURNEY SO FAR
+</h2>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div class="card" style="margin:0;">
