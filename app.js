@@ -166,7 +166,7 @@ function showPage(page) {
 </h2>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;">
-        <div class="card" style="margin:0;">
+        <div class="card" onclick="document.querySelector('[data-page=progress]').click()" style="margin:0;cursor:pointer;">
           <h1 class="accent" style="font-size:36px;margin:8px 0;">${history.length}</h1>
           <p class="muted">Workouts completed</p>
         </div>
