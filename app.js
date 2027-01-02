@@ -224,7 +224,10 @@ const totalExercises = history.reduce(
     const history = JSON.parse(
       localStorage.getItem("forge-workout-history") || "[]"
     );
-
+const totalExercises = history.reduce(
+  (total, session) => total + session.exercises.length,
+  0
+);
     const totalSets = history.reduce(
   (total, session) =>
     total + session.exercises.reduce(
