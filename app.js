@@ -273,7 +273,7 @@ const totalExercises = history.reduce(
       historyHtml =
         '<p class="muted">No workouts completed yet.</p>';
     }
-
+<p class="muted">${totalSets} sets completed</p>
     app.innerHTML = `
       <h1 style="font-size:30px;letter-spacing:1px;">YOUR PROGRESS</h1>
 <p class="muted">Every session counts. Keep building.</p>
