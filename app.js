@@ -121,24 +121,6 @@ const totalExercises = history.reduce(
   (total, session) => total + session.exercises.length,
   0
 );
-
-const totalSets = history.reduce(
-  (total, session) =>
-    total + session.exercises.reduce(
-      (exerciseTotal, exercise) =>
-        exerciseTotal + exercise.sets.filter(set => set.completed).length,
-      0
-    ),
-  0
-);
-    const totalExercises = history.reduce(
-  (total, session) => total + session.exercises.length,
-  0
-);
-      (total, session) => total + session.exercises.length,
-      0
-    );
-
     app.innerHTML = `
      <img src="file_0000000091009243b27d7aca8cabe7cb.png"
   alt="FORGE FIT character"
