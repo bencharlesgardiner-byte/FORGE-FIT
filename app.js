@@ -330,7 +330,21 @@ const weeklySets = thisWeeksWorkouts.reduce(
           </div>
         </div>
       </div>
-      <h2>Workout history</h2>
+      <div class="card">
+  <h2 class="accent">This week</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div>
+      <h1>${weeklyWorkouts}</h1>
+      <p class="muted">Workouts this week</p>
+    </div>
+    <div>
+      <h1>${weeklySets}</h1>
+      <p class="muted">Sets this week</p>
+    </div>
+  </div>
+  <p class="muted">Keep showing up. Consistency builds results.</p>
+</div>
+<h2>Workout history</h2>
       ${historyHtml}
     `;
   }
