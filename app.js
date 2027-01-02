@@ -454,9 +454,13 @@ ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(d
   saveProfile();
   saveTrainingSchedule();
 
-  alert("Profile and training schedule saved!");
+    alert("Profile and training schedule saved!");
 };
   }
+}
+
+function renderTraining() {
+  
 function renderTraining() {
   const day = days.find(d => d.id === selectedDayId);
 
