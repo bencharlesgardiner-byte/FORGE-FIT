@@ -459,7 +459,6 @@ ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(d
   }
 }
 
-function renderTraining() {
   
 function renderTraining() {
   const day = days.find(d => d.id === selectedDayId);
