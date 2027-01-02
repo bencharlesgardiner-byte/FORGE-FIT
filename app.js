@@ -279,6 +279,15 @@ const weeklySets = thisWeeksWorkouts.reduce(
 );
     
     let historyHtml = "";
+    const weeklyTarget = 4;
+const targetProgress = Math.min(
+  (weeklyWorkouts / weeklyTarget) * 100,
+  100
+);
+const workoutsRemaining = Math.max(
+  weeklyTarget - weeklyWorkouts,
+  0
+);
 
     history.forEach(session => {
       historyHtml +=
