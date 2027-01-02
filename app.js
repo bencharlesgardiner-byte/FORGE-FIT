@@ -351,7 +351,15 @@ const workoutsRemaining = Math.max(
       <p class="muted">Sets this week</p>
     </div>
   </div>
-  <p class="muted">Keep showing up. Consistency builds results.</p>
+  <p class="muted">
+  ${workoutsRemaining === 0
+    ? "Weekly target achieved! 💪"
+    : `${workoutsRemaining} workouts left to reach your target`}
+</p>
+<div style="background:#273034;border-radius:10px;height:10px;overflow:hidden;">
+  <div style="width:${targetProgress}%;background:#24C8BD;height:10px;border-radius:10px;"></div>
+</div>
+<p class="muted">${weeklyWorkouts} / ${weeklyTarget} workouts</p>
 </div>
 <h2>Workout history</h2>
       ${historyHtml}
