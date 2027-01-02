@@ -38,7 +38,7 @@ const exercises = [
 
 let profile = JSON.parse(
   localStorage.getItem("forge-profile") || "{}"
-)
+);
   let trainingSchedule = JSON.parse(
   localStorage.getItem("forge-training-schedule") || "null"
 ) || {
