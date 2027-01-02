@@ -121,6 +121,26 @@ const totalExercises = history.reduce(
   (total, session) => total + session.exercises.length,
   0
 );
+      const now = new Date();
+const startOfWeek = new Date(now);
+startOfWeek.setHours(0, 0, 0, 0);
+startOfWeek.setDate(now.getDate() - (now.getDay() + 6) % 7);
+
+const thisWeeksWorkouts = history.filter(session =>
+  new Date(session.date) >= startOfWeek
+);
+
+const weeklyWorkouts = thisWeeksWorkouts.length;
+
+const weeklySets = thisWeeksWorkouts.reduce(
+  (total, session) =>
+    total + session.exercises.reduce(
+      (exerciseTotal, exercise) =>
+        exerciseTotal + exercise.sets.filter(set => set.completed).length,
+      0
+    ),
+  0
+);
     app.innerHTML = `
      <img src="file_0000000091009243b27d7aca8cabe7cb.png"
   alt="FORGE FIT character"
