@@ -269,7 +269,8 @@ function showPage(page) {
     }
 
     app.innerHTML = `
-      <h1>Your Progress</h1>
+      <h1 style="font-size:30px;letter-spacing:1px;">YOUR PROGRESS</h1>
+<p class="muted">Every session counts. Keep building.</p>
       <div class="card">
         <h2 class="accent">Your journey</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
