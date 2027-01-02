@@ -257,7 +257,27 @@ const totalExercises = history.reduce(
     ),
   0
 );
+const now = new Date();
+const startOfWeek = new Date(now);
+startOfWeek.setHours(0, 0, 0, 0);
+startOfWeek.setDate(now.getDate() - (now.getDay() + 6) % 7);
 
+const thisWeeksWorkouts = history.filter(session =>
+  new Date(session.date) >= startOfWeek
+);
+
+const weeklyWorkouts = thisWeeksWorkouts.length;
+
+const weeklySets = thisWeeksWorkouts.reduce(
+  (total, session) =>
+    total + session.exercises.reduce(
+      (exerciseTotal, exercise) =>
+        exerciseTotal + exercise.sets.filter(set => set.completed).length,
+      0
+    ),
+  0
+);
+    
     let historyHtml = "";
 
     history.forEach(session => {
