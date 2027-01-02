@@ -460,9 +460,6 @@ ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(d
       saveProfile();
       alert("Profile saved!");
     };
-  }
-}
-
 function renderTraining() {
   const day = days.find(d => d.id === selectedDayId);
 
