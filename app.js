@@ -405,7 +405,24 @@ const workoutsRemaining = Math.max(
           <option ${profile.unit === "kg" ? "selected" : ""}>kg</option>
           <option ${profile.unit === "lb" ? "selected" : ""}>lb</option>
         </select>
+<h2 class="accent">My Training Schedule</h2>
 
+<label>Weekly workout target</label>
+<input id="weeklyTarget" type="number"
+  min="1" max="7"
+  value="${trainingSchedule.target}"
+  style="${inputStyle()}">
+
+<p class="muted">Choose your usual training days.</p>
+
+${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(day => `
+  <label>${day}</label>
+  <select id="schedule-${day}" style="${inputStyle()}">
+    <option value="rest" ${!trainingSchedule.trainingDays.includes(day) && !trainingSchedule.optionalDays.includes(day) ? "selected" : ""}>Rest</option>
+    <option value="training" ${trainingSchedule.trainingDays.includes(day) ? "selected" : ""}>Training</option>
+    <option value="optional" ${trainingSchedule.optionalDays.includes(day) ? "selected" : ""}>Optional</option>
+  </select>
+`).join("")}
         <button id="saveProfile" style="${buttonStyle()}">
           Save profile
         </button>
@@ -413,11 +430,32 @@ const workoutsRemaining = Math.max(
     `;
 
     document.querySelector("#saveProfile").onclick = () => {
-      profile = {
-        name: document.querySelector("#profileName").value,
-        goal: document.querySelector("#profileGoal").value,
-        unit: document.querySelector("#profileUnit").value
-      };
+  profile = {
+    name: document.querySelector("#profileName").value,
+    goal: document.querySelector("#profileGoal").value,
+    unit: document.querySelector("#profileUnit").value
+  };
+
+  trainingSchedule.target = Math.max(
+    1,
+    Math.min(7, Number(document.querySelector("#weeklyTarget").value) || 4)
+  );
+
+  trainingSchedule.trainingDays = [];
+  trainingSchedule.optionalDays = [];
+
+  ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].forEach(day => {
+    const choice = document.querySelector("#schedule-" + day).value;
+
+    if (choice === "training") trainingSchedule.trainingDays.push(day);
+    if (choice === "optional") trainingSchedule.optionalDays.push(day);
+  });
+
+  saveProfile();
+  saveTrainingSchedule();
+
+  alert("Profile and training schedule saved!");
+};
 
       saveProfile();
       alert("Profile saved!");
