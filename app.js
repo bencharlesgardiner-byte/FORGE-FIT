@@ -293,7 +293,7 @@ const weeklySets = thisWeeksWorkouts.reduce(
 );
     
     let historyHtml = "";
-    const weeklyTarget = 4;
+    const weeklyTarget = trainingSchedule.target || 4;
 const targetProgress = Math.min(
   (weeklyWorkouts / weeklyTarget) * 100,
   100
