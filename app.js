@@ -119,6 +119,9 @@ function showPage(page) {
     );
 
     const totalExercises = history.reduce(
+  (total, session) => total + session.exercises.length,
+  0
+);
       (total, session) => total + session.exercises.length,
       0
     );
