@@ -38,7 +38,21 @@ const exercises = [
 
 let profile = JSON.parse(
   localStorage.getItem("forge-profile") || "{}"
-);
+)
+  let trainingSchedule = JSON.parse(
+  localStorage.getItem("forge-training-schedule") || "null"
+) || {
+  target: 4,
+  trainingDays: ["Monday", "Tuesday", "Thursday", "Saturday"],
+  optionalDays: ["Friday"]
+};
+
+function saveTrainingSchedule() {
+  localStorage.setItem(
+    "forge-training-schedule",
+    JSON.stringify(trainingSchedule)
+  );
+};
 
 function loadDays() {
   const saved = JSON.parse(
