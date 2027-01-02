@@ -117,7 +117,20 @@ function showPage(page) {
     const history = JSON.parse(
       localStorage.getItem("forge-workout-history") || "[]"
     );
+const totalExercises = history.reduce(
+  (total, session) => total + session.exercises.length,
+  0
+);
 
+const totalSets = history.reduce(
+  (total, session) =>
+    total + session.exercises.reduce(
+      (exerciseTotal, exercise) =>
+        exerciseTotal + exercise.sets.filter(set => set.completed).length,
+      0
+    ),
+  0
+);
     const totalExercises = history.reduce(
   (total, session) => total + session.exercises.length,
   0
